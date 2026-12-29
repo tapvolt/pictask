@@ -5,7 +5,7 @@ import sys
 # DiskObject, embedded Gadget and Image. Nonzero pointers indicate inline data.
 header = pack(">HH", 0xe310, 1)
 gadget = pack(">IhhhhHHHIIIIiHI", 0, 0, 0, 32, 20, 4, 3, 1, 1, 0, 0, 0, 0, 0, 1)
-tool = pack(">BxIIiiIII", 1, 0, 0, -2147483648, -2147483648, 0, 0, 65536)
+tool = pack(">BxIIiiIII", 3, 0, 0, -2147483648, -2147483648, 0, 0, 65536)
 image = pack(">hhhhhIBBI", 0, 0, 32, 20, 2, 1, 3, 0, 0)
 pixels = bytearray()
 for plane in range(2):
