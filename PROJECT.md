@@ -13,9 +13,18 @@ Emu68 version, RGB and transfer route pending.
 ## Core selection
 
 Inspected https://github.com/hchunhui/tiny386 at
-10003c36b948662e5851cff5ca448aaeea78c207 (BSD two-clause, see LICENSE).
+10003c36b948662e5851cff5ca448aaeea78c207 (BSD three-clause, see LICENSE).
 Full PC needs SeaBIOS and VGA BIOS, uses IDE, and includes devices beyond
 scope. Default i386.c I386_OPT1 overlays register bytes and uses native
 word loads. Packed alignment alone still reverses bytes on m68k.
 Evaluate portable path and BIOS services with 4 MiB guest RAM.
 Next gate is independent window verification and desktop disk boot.
+
+### Window probe 3f22f2a
+
+Developer and tester independently produced identical Amiga Hunk executables
+(SHA256 0bfd31e706e286712b8b7c4c653f3ef0e0c4ad3f322fc5946ec2f76db7ebea88).
+Rebuild with git archive 3f22f2a extracted to a clean directory and make.
+FS-UAE 3.1.66 inventory has only A500 Kickstart 1.3. AGA launch pending.
+Tester validated the m68k Linux runner with a return-code probe.
+Selected Tiny386 interpreter with project BIOS services. See THIRD_PARTY.md.
