@@ -1,0 +1,18 @@
+mkdir -p build
+cc -O1 -c src/tiny386/i386.c -o build/host-i386.o
+mkdir -p build
+cc -O1 -Isrc tests/boot.c src/core.c build/host-i386.o -o build/boot
+mkdir -p build
+cc -O1 -Isrc tests/input.c src/core.c build/host-i386.o -o build/input
+build/boot "IMAGE"
+Select from Menu
+Do you want to proceed
+A:\>
+A:\>ver
+FreeCom version
+KERNEL   SYS
+bytes free
+A:\> 
+CLS passed
+build/input "IMAGE"
+Shift, releases, Backspace, buffer limit and BIOS tick passed

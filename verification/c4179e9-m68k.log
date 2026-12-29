@@ -1,0 +1,10 @@
+Select from Menu
+Do you want to proceed
+A:\>
+A:\>ver
+FreeCom version
+KERNEL   SYS
+bytes free
+A:\> 
+CLS passed
+PASS odd LE32 store/load, AL/AH, INT13 sector 2 odd buffer

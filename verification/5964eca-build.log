@@ -1,0 +1,8 @@
+sh tools/sdk.sh
+SDK-archive: OK
+mkdir -p build
+.sdk/bin/m68k-amigaos-gcc -m68020 -noixemul -Os -DNDEBUG -c src/tiny386/i386.c -o build/i386.o
+.sdk/bin/m68k-amigaos-gcc -m68020 -noixemul -Os -DNDEBUG -Wall -Wextra -Werror -s -o build/Pictask src/main.c src/core.c build/i386.o
+mkdir -p build/package
+cp build/Pictask package/Pictask.cfg package/ReadMe THIRD_PARTY.md build/package/
+python3 tools/icon.py build/package/Pictask.info

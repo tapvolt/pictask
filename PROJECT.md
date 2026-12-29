@@ -17,8 +17,6 @@ Inspected https://github.com/hchunhui/tiny386 at
 Full PC needs SeaBIOS and VGA BIOS, uses IDE, and includes devices beyond
 scope. Default i386.c I386_OPT1 overlays register bytes and uses native
 word loads. Packed alignment alone still reverses bytes on m68k.
-Evaluate portable path and BIOS services with 4 MiB guest RAM.
-Next gate is independent window verification and desktop disk boot.
 
 ### Window probe 3f22f2a
 
@@ -38,4 +36,24 @@ Identical output plus unaligned data, AL/AH and INT 13h checks in
 `make test IMAGE=private/x86BOOT.img` on the integrated tree.
 Use plain make for the 68020 Amiga executable. FreeDOS test automation
 depends on this particular menu. Supply MS-DOS separately for manual testing.
-Next task is independent package rebuild followed by AGA acceptance.
+
+### Transfer package 5964eca
+
+The tester rebuilt the five files with make package. All hashes match
+the local package (verification/5964eca-hashes.log). Revision 14ab208
+adds host keyboard and timer regression tests with identical Amiga sources.
+The initial package failed static icon review (disk type 1 instead of tool type 3).
+See package/ReadMe for launch instructions. Keep private media separate.
+
+Next task is PAL AGA verification using the checklist in verification/README.md,
+then the real A1200 with PiStorm32-Lite, 2 MB Chip and 128 MB Fast RAM.
+Record boot time, VER, DIR against the source listing, RGB photograph,
+keyboard focus, clean shutdown and original image hash before acceptance.
+No Amiga runtime or physical boot timing has been measured.
+
+### Workbench tool correction e5b4b0a
+
+Replaced the disk icon type with WBTOOL. Recreate the transfer drawer with
+make package. Local build/Pictask.zip contains exactly the executable, tool
+icon, configuration, ReadMe and licence notice. Extract into a fresh drawer.
+Static checks identify a tool icon. Workbench double-click is pending.

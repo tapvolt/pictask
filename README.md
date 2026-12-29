@@ -24,5 +24,5 @@ and CLS. It checks the guest text buffer and cursor. This script expects
 the FreeDOS menu. For MS-DOS use a bootable 1.44 MB image as dos.img
 beside the Amiga program and run the checks manually.
 
-[Project record](PROJECT.md) · [Test evidence](verification/README.md) ·
-[ Tiny386 licence](THIRD_PARTY.md)
+[Project record](PROJECT.md) · [Tester report](verification/results.md) · [Checklist](verification/README.md) ·
+[Tiny386 licence](THIRD_PARTY.md)
