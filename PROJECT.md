@@ -2,9 +2,9 @@
 
 Milestone 1 in progress. Local main, separate from ALUDE. GitHub tapvolt/pictask.
 Ubuntu 24.04 x86-64. Run make (AmigaPorts GCC 16.2-rc29, project-local
-SDK with archive checksum in tools/sdk.sh). Initial build/Pictask is a
+SDK with archive checksum in tools/sdk.sh). At 3f22f2a build/Pictask was a
 window probe. Copy to Workbench and run from Shell, drag then close.
-Tester to rebuild independently. Native PAL 640×256 AGA with RTG disabled
+Native PAL 640×256 AGA with RTG disabled
 requires private/kick31.rom (A1200) and private/workbench.adf or HDF.
 Supply a bootable 1.44 MB MS-DOS 6.22 floppy as private/dos.img.
 Keep original media outside distribution. Physical A1200 access, Pi model,
