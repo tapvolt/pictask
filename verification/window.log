@@ -1,0 +1,6 @@
+make: Entering directory '/tmp/tmp.ryjPL4h0eG'
+sh tools/sdk.sh
+/tmp/tmp.pQFZ11QDsZ: OK
+mkdir -p build
+.sdk/bin/m68k-amigaos-gcc -m68000 -noixemul -Os -Wall -Wextra -Werror -s -o build/Pictask src/main.c
+make: Leaving directory '/tmp/tmp.ryjPL4h0eG'

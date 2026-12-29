@@ -1,6 +1,22 @@
-build/Pictask: src/main.c .sdk/bin/m68k-amigaos-gcc
-	mkdir -p build
-	.sdk/bin/m68k-amigaos-gcc -m68000 -noixemul -Os -Wall -Wextra -Werror -s -o $@ $<
+CC68 = .sdk/bin/m68k-amigaos-gcc
+FLAGS68 = -m68020 -noixemul -Os -DNDEBUG
+CORE = src/core.c src/tiny386/i386.c
+HEADERS = src/core.h src/tiny386/i386.h src/tiny386/i386ins.def src/tiny386/simd.inc
 
-.sdk/bin/m68k-amigaos-gcc: tools/sdk.sh
+build/Pictask: src/main.c src/core.c $(HEADERS) build/i386.o
+	$(CC68) $(FLAGS68) -Wall -Wextra -Werror -s -o $@ src/main.c src/core.c build/i386.o
+
+build/i386.o: src/tiny386/i386.c $(HEADERS) $(CC68)
+	mkdir -p build
+	$(CC68) $(FLAGS68) -c $< -o $@
+
+$(CC68): tools/sdk.sh
 	sh tools/sdk.sh
+
+build/boot: tests/boot.c $(CORE) $(HEADERS)
+	mkdir -p build
+	$(CC) -O1 -Isrc tests/boot.c $(CORE) -o $@
+
+.PHONY: test
+test: build/boot
+	build/boot "$(IMAGE)"
