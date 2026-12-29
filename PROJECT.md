@@ -1,6 +1,6 @@
 # Pictask • DOS on Workbench
 
-Milestone 1 in progress. Local main, separate from ALUDE. GitHub destination pending.
+Milestone 1 in progress. Local main, separate from ALUDE. GitHub tapvolt/pictask.
 Ubuntu 24.04 x86-64. Run make (AmigaPorts GCC 16.2-rc29, project-local
 SDK with archive checksum in tools/sdk.sh). Initial build/Pictask is a
 window probe. Copy to Workbench and run from Shell, drag then close.
@@ -28,3 +28,14 @@ Rebuild with git archive 3f22f2a extracted to a clean directory and make.
 FS-UAE 3.1.66 inventory has only A500 Kickstart 1.3. AGA launch pending.
 Tester validated the m68k Linux runner with a return-code probe.
 Selected Tiny386 interpreter with project BIOS services. See THIRD_PARTY.md.
+
+### Interpreter a8eb0d5 and Workbench integration c4179e9
+
+Tester rebuilt from archived core sources. FreeDOS 1.4 x86BOOT.img passed
+VER, DIR and CLS on x86-64 Ubuntu and static m68k Linux under QEMU.
+Identical output plus unaligned data, AL/AH and INT 13h checks in
+[verification](verification/README.md). Reproduce with
+`make test IMAGE=private/x86BOOT.img` on the integrated tree.
+Use plain make for the 68020 Amiga executable. FreeDOS test automation
+depends on this particular menu. Supply MS-DOS separately for manual testing.
+Next task is independent package rebuild followed by AGA acceptance.

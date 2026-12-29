@@ -1,0 +1,17 @@
+Pictask for AmigaOS 3.1
+
+Use a 68020 or later with at least 4 MiB contiguous Fast RAM plus room for
+the interpreter, Workbench and its window. Set a PAL 640x256 or larger
+Workbench screen. When using the Shell, run Stack 65536 before launch.
+
+Copy the drawer to disk. Supply a trusted, bootable 1,474,560-byte raw DOS
+floppy as dos.img beside Pictask. The image opens read-only. To change the
+path edit the first line of Pictask.cfg or use Pictask DH1:Disks/boot.img
+from Shell. Double-click the Pictask tool icon for the configured image.
+
+Click the window to type. Use a US layout. Close with the close gadget.
+The DOS screen is 80x25 text. Colours depend on Workbench pens. Box
+characters use ASCII approximations. Only drive A is provided. BIOS disk
+writes fail with write protection. No host folder is exposed to DOS.
+This is a partial PC BIOS and interpreter for trusted floppy software.
+No operating system image is included. See THIRD_PARTY.md for licence.

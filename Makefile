@@ -10,7 +10,7 @@ build/i386.o: src/tiny386/i386.c $(HEADERS) $(CC68)
 	mkdir -p build
 	$(CC68) $(FLAGS68) -c $< -o $@
 
-$(CC68): tools/sdk.sh
+$(CC68):
 	sh tools/sdk.sh
 
 build/boot: tests/boot.c $(CORE) $(HEADERS)
@@ -20,3 +20,9 @@ build/boot: tests/boot.c $(CORE) $(HEADERS)
 .PHONY: test
 test: build/boot
 	build/boot "$(IMAGE)"
+
+.PHONY: package
+package: build/Pictask package/Pictask.cfg package/ReadMe THIRD_PARTY.md tools/icon.py
+	mkdir -p build/package
+	cp build/Pictask package/Pictask.cfg package/ReadMe THIRD_PARTY.md build/package/
+	python3 tools/icon.py build/package/Pictask.info
