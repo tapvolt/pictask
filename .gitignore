@@ -1,0 +1,9 @@
+.sdk/
+build/
+private/
+*.rom
+*.adf
+*.hdf
+*.img
+*.ima
+*.iso
